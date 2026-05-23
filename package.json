@@ -1,0 +1,12 @@
+{
+  "name": "test-mcp",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "run-p dev:server dev:client",
+    "dev:server": "npm run dev --workspace=packages/server",
+    "dev:client": "npm run dev --workspace=packages/client",
+    "build": "rm -rf dist && npm run build --workspace=packages/server && npm run build --workspace=packages/client && mkdir -p dist/public && cp -r packages/client/dist/. dist/public/",
+    "start": "node dist/index.js"
+  }
+}
