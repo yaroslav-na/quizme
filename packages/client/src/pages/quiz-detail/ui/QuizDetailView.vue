@@ -70,7 +70,7 @@ async function handleSaveQuestions() {
 <template>
   <AppLayout>
     <div
-      class="flex-1 px-10 py-8 max-w-[980px] w-full mx-auto pb-14"
+      class="flex-1 px-4 py-5 sm:px-6 sm:py-6 md:px-10 md:py-8 max-w-245 w-full mx-auto pb-10 md:pb-14"
       style="font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif"
     >
       <!-- Back -->
@@ -94,9 +94,9 @@ async function handleSaveQuestions() {
 
       <template v-else-if="quizDetail">
         <!-- Title row -->
-        <div class="flex items-end justify-between gap-6 mb-1.5">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-1.5">
           <div>
-            <h1 class="text-[30px] font-semibold tracking-tight m-0">{{ quizDetail.title }}</h1>
+            <h1 class="text-[22px] sm:text-[26px] md:text-[30px] font-semibold tracking-tight m-0">{{ quizDetail.title }}</h1>
             <p class="text-[#71717a] text-[13px] mt-1.5 m-0">
               Created {{ quizDetail.createdAt }} · edited {{ quizDetail.lastEdited }}
             </p>

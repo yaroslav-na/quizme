@@ -18,16 +18,13 @@ const emit = defineEmits<{
 
 <template>
   <div class="flex-1 flex flex-col">
-    <div class="flex-1 flex items-center justify-center px-10 py-12">
+    <div class="flex-1 flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
       <div class="w-full max-w-[600px] flex flex-col gap-6">
 
         <!-- Score card -->
-        <div
-          class="grid gap-1.5 px-7 py-9 bg-[#0a0a0a] text-white rounded-[6px] text-center shadow-md"
-          style="grid-template-columns: 1fr"
-        >
+        <div class="grid gap-1.5 px-5 py-7 sm:px-6 sm:py-8 md:px-7 md:py-9 bg-[#0a0a0a] text-white rounded-[6px] text-center shadow-md">
           <div class="text-[11px] tracking-[0.14em] uppercase text-[#a1a1aa] mb-2">Results</div>
-          <div class="text-[72px] font-medium tracking-tight leading-none text-white">
+          <div class="text-[48px] sm:text-[60px] md:text-[72px] font-medium tracking-tight leading-none text-white">
             {{ score.pct }}%
           </div>
           <div class="text-[12.5px] text-[#a1a1aa] mt-1.5">

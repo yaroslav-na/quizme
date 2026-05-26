@@ -57,7 +57,7 @@ watch([isLoaded, isSignedIn], ([loaded, signedIn]) => {
   </div>
 
   <AppLayout v-else>
-    <div class="flex-1 p-10">
+    <div class="flex-1 p-4 sm:p-6 md:p-10">
 
       <!-- Page header -->
       <div class="flex items-end justify-between mb-7 gap-6">
@@ -75,14 +75,14 @@ watch([isLoaded, isSignedIn], ([loaded, signedIn]) => {
 
       <!-- Loading skeleton -->
       <template v-if="loading">
-        <div class="grid grid-cols-[1.4fr_1fr] gap-4 mb-7">
+        <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-4 mb-7">
           <div class="h-48 rounded-[6px] bg-[#e6e6e3] animate-pulse" />
           <div class="flex flex-col gap-4">
             <div class="flex-1 rounded-[6px] bg-[#e6e6e3] animate-pulse" />
             <div class="flex-1 rounded-[6px] bg-[#e6e6e3] animate-pulse" />
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div v-for="i in 6" :key="i" class="h-32 rounded-[6px] bg-[#e6e6e3] animate-pulse" />
         </div>
       </template>
@@ -109,7 +109,7 @@ watch([isLoaded, isSignedIn], ([loaded, signedIn]) => {
       <template v-else>
 
         <!-- Hero row: featured card + 2 side cards -->
-        <div class="grid grid-cols-[1.4fr_1fr] gap-4 mb-7">
+        <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-4 mb-7">
           <HomeFeaturedCard
             :quiz="featured()!"
             @click="router.push(ROUTES.quiz(featured()!.id))"
@@ -131,7 +131,7 @@ watch([isLoaded, isSignedIn], ([loaded, signedIn]) => {
         </div>
 
         <!-- 3-column grid -->
-        <div class="grid grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <HomeQuizCard
             v-for="q in gridCards()"
             :key="q.id"

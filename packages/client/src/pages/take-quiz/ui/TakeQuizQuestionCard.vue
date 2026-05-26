@@ -16,7 +16,7 @@ const emit = defineEmits<{ toggle: [optionId: string] }>()
 </script>
 
 <template>
-  <article class="bg-white border border-[#e6e6e3] rounded-[6px] shadow-sm px-[26px] py-6 mb-3.5">
+  <article class="bg-white border border-[#e6e6e3] rounded-[6px] shadow-sm px-4 py-5 sm:px-6.5 sm:py-6 mb-3.5">
     <header class="flex items-baseline justify-between mb-4 gap-4">
       <span class="text-[11px] tracking-[0.12em] uppercase text-[#a1a1aa] tabular-nums">
         Question {{ index + 1 }} of {{ total }}

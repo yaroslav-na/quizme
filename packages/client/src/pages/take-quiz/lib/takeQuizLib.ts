@@ -23,7 +23,7 @@ export function optionState(option: Option, qPicks: string[]): OptionState {
 
 export function optClass(state?: OptionState, picked?: boolean, locked?: boolean): string {
   const base =
-    'w-full text-left grid items-center gap-3.5 border rounded-[6px] cursor-pointer transition-all font-[inherit]'
+    'w-full text-left grid grid-cols-[22px_1fr_auto] items-center gap-3.5 border rounded-[6px] cursor-pointer transition-all font-[inherit]'
   if (locked && state) {
     if (state === 'correct')
       return `${base} px-[18px] py-3.5 border-[#0e5a31] bg-[#157a44] text-white shadow-md`

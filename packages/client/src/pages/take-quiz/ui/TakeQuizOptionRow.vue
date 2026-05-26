@@ -18,7 +18,6 @@ const emit = defineEmits<{ select: [] }>()
 <template>
   <button
     :class="optClass(state, picked, locked)"
-    style="grid-template-columns: 22px 1fr auto"
     @click="!locked && emit('select')"
   >
     <span :class="tickClass(state, picked, locked)">

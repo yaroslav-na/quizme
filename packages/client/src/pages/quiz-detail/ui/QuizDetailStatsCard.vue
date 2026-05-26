@@ -17,18 +17,18 @@ const chartBars = computed(() =>
 
 <template>
   <Card class="rounded-[6px] p-0 gap-0 mt-6 overflow-hidden">
-    <div class="grid" style="grid-template-columns: 1fr 1fr 2.2fr">
-      <div class="flex flex-col gap-1 p-5.5 border-r border-[#ededeb]">
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_2.2fr]">
+      <div class="flex flex-col gap-1 p-4 md:p-5.5 border-b md:border-b-0 md:border-r border-[#ededeb]">
         <span class="text-[11px] tracking-widest uppercase text-[#a1a1aa] font-medium">Attempts</span>
-        <span class="text-[36px] font-semibold tracking-tight leading-none tabular-nums text-[#0a0a0a]">
+        <span class="text-[28px] md:text-[36px] font-semibold tracking-tight leading-none tabular-nums text-[#0a0a0a]">
           {{ quiz.attempts.toLocaleString() }}
         </span>
         <span class="text-[12px] text-[#71717a]">+8 this week</span>
       </div>
 
-      <div class="flex flex-col gap-1 p-5.5 border-r border-[#ededeb]">
+      <div class="flex flex-col gap-1 p-4 md:p-5.5 border-b md:border-b-0 md:border-r border-[#ededeb]">
         <span class="text-[11px] tracking-widest uppercase text-[#a1a1aa] font-medium">Avg score</span>
-        <span class="text-[36px] font-semibold tracking-tight leading-none tabular-nums text-[#0a0a0a]">
+        <span class="text-[28px] md:text-[36px] font-semibold tracking-tight leading-none tabular-nums text-[#0a0a0a]">
           {{ quiz.averageScorePct }}%
         </span>
         <span class="text-[12px] text-[#71717a]">across {{ chartBars.length }} recent</span>

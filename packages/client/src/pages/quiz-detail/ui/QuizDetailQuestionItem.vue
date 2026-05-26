@@ -55,8 +55,7 @@ function deleteOption(optionId: string) {
 <template>
   <!-- Question row (accordion toggle) -->
   <div
-    class="grid items-center gap-3.5 px-[22px] py-4 cursor-pointer hover:bg-[#f7f7f6] transition-colors"
-    style="grid-template-columns: 32px 1fr auto 22px"
+    class="grid grid-cols-[32px_1fr_auto_22px] items-center gap-2 sm:gap-3.5 px-3.5 sm:px-5.5 py-4 cursor-pointer hover:bg-[#f7f7f6] transition-colors"
     @click="emit('toggle')"
   >
     <span class="text-[11px] font-medium tabular-nums text-[#a1a1aa] tracking-[0.06em]">
@@ -99,12 +98,11 @@ function deleteOption(optionId: string) {
   </div>
 
   <!-- Expanded options -->
-  <div v-if="isOpen" class="px-[22px] pb-[22px] pt-1.5 flex flex-col gap-2">
+  <div v-if="isOpen" class="px-3.5 sm:px-5.5 pb-3.5 sm:pb-5.5 pt-1.5 flex flex-col gap-2">
     <div
       v-for="opt in question.options"
       :key="opt.id"
-      class="grid items-center gap-3.5 px-4 py-3 bg-white border rounded-[6px] transition-all group"
-      style="grid-template-columns: 24px 1fr auto"
+      class="grid grid-cols-[24px_1fr_auto] items-center gap-2 sm:gap-3.5 px-4 py-3 bg-white border rounded-[6px] transition-all group"
       :class="opt.correct ? 'border-[#0a0a0a] bg-black/[0.03] shadow-sm' : 'border-[#e6e6e3]'"
     >
       <!-- Correct checkbox -->

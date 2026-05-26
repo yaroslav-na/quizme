@@ -16,7 +16,7 @@ const router = useRouter()
 </script>
 
 <template>
-  <header class="sticky top-0 z-10 flex items-center justify-between px-10 py-[18px] bg-white border-b border-[#e6e6e3]">
+  <header class="sticky top-0 z-10 flex items-center justify-between px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-b border-[#e6e6e3]">
     <button
       class="flex items-center gap-2.5 font-semibold text-base tracking-tight"
       @click="router.push(ROUTES.home())"

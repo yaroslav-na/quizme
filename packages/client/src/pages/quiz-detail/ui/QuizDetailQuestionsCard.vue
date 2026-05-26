@@ -22,14 +22,14 @@ const emit = defineEmits<{
 
 <template>
   <Card class="rounded-[6px] p-0 gap-0 mt-6 overflow-hidden">
-    <CardHeader class="flex-row items-center justify-between px-5.5 py-4 border-b gap-4">
+    <CardHeader class="flex-row flex-wrap items-center justify-between px-4 sm:px-5.5 py-3.5 sm:py-4 border-b gap-4">
       <div>
         <CardTitle class="text-[15px]">Questions</CardTitle>
         <CardDescription class="text-[12.5px] mt-0.5">
           {{ questions.length }} questions · click any text to edit
         </CardDescription>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <Button variant="outline" size="sm" @click="emit('add')">
           <IconPlus :size="13" />
           Add question

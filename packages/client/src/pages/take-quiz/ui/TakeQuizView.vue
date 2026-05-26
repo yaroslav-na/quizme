@@ -120,7 +120,7 @@ function handleSubmit() {
     </template>
 
     <!-- Footer -->
-    <footer class="flex items-center justify-between px-10 py-[18px] bg-white border-t border-[#e6e6e3] text-[#71717a] text-[12.5px]">
+    <footer class="flex flex-wrap items-center justify-between gap-y-1 px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-t border-[#e6e6e3] text-[#71717a] text-[12.5px]">
       <span>© 2026 quizme</span>
       <div class="flex gap-[22px]">
         <a href="#" class="hover:text-[#0a0a0a] transition-colors">Help</a>

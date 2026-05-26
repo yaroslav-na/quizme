@@ -42,7 +42,7 @@ const emit = defineEmits<{
   <!-- Grid variant -->
   <article
     v-else
-    class="bg-white border border-[#e6e6e3] rounded-[6px] shadow-sm p-5 flex flex-col gap-4 min-h-[130px] cursor-pointer hover:shadow-md hover:border-[#d8d8d3] transition-all"
+    class="bg-white border border-[#e6e6e3] rounded-[6px] shadow-sm p-4 sm:p-5 flex flex-col gap-4 min-h-27.5 sm:min-h-32.5 cursor-pointer hover:shadow-md hover:border-[#d8d8d3] transition-all"
     @click="emit('click')"
   >
     <div class="font-medium text-[15px] tracking-tight text-[#0a0a0a] leading-snug flex-1">

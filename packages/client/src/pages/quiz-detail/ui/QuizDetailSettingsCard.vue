@@ -75,7 +75,7 @@ function handleSave() {
 
 <template>
   <Card class="rounded-[6px] p-0 gap-0 mt-6">
-    <CardHeader class="flex-row items-center justify-between px-5.5 pt-4.5 pb-3.5 border-b gap-4">
+    <CardHeader class="flex-row flex-wrap items-center justify-between px-4 sm:px-5.5 pt-4 sm:pt-4.5 pb-3 sm:pb-3.5 border-b gap-4">
       <div>
         <CardTitle class="text-[15px]">Settings</CardTitle>
         <CardDescription class="text-[12.5px] mt-0.5">Title, visibility, and analytics</CardDescription>
@@ -87,8 +87,8 @@ function handleSave() {
     </CardHeader>
     <CardContent class="p-5.5 flex flex-col gap-5">
       <!-- Title field -->
-      <div class="grid gap-4" style="grid-template-columns: 160px 1fr">
-        <Label class="text-[13.5px] font-medium pt-2.25 text-[#0a0a0a]">Title</Label>
+      <div class="grid gap-2 sm:gap-4 sm:grid-cols-[160px_1fr]">
+        <Label class="text-[13.5px] font-medium sm:pt-2.25 text-[#0a0a0a]">Title</Label>
         <Input
           v-model="formTitle"
           class="text-[13.5px] text-[#0a0a0a]"
@@ -97,8 +97,8 @@ function handleSave() {
       </div>
 
       <!-- Description field -->
-      <div class="grid gap-4" style="grid-template-columns: 160px 1fr">
-        <Label class="text-[13.5px] font-medium pt-2.25 text-[#0a0a0a] gap-1.5">
+      <div class="grid gap-2 sm:gap-4 sm:grid-cols-[160px_1fr]">
+        <Label class="text-[13.5px] font-medium sm:pt-2.25 text-[#0a0a0a] gap-1.5">
           Description
           <Tooltip>
             <TooltipTrigger as-child>
@@ -121,8 +121,8 @@ function handleSave() {
       </div>
 
       <!-- Visibility field -->
-      <div class="grid gap-4" style="grid-template-columns: 160px 1fr">
-        <Label class="text-[13.5px] font-medium pt-2.25 text-[#0a0a0a] gap-1.5">
+      <div class="grid gap-2 sm:gap-4 sm:grid-cols-[160px_1fr]">
+        <Label class="text-[13.5px] font-medium sm:pt-2.25 text-[#0a0a0a] gap-1.5">
           Visibility
           <Tooltip>
             <TooltipTrigger as-child>
@@ -164,8 +164,8 @@ function handleSave() {
       </div>
 
       <!-- Attempt analytics toggle -->
-      <div class="grid gap-4" style="grid-template-columns: 160px 1fr">
-        <Label class="text-[13.5px] font-medium pt-2.25 text-[#0a0a0a] gap-1.5">
+      <div class="grid gap-2 sm:gap-4 sm:grid-cols-[160px_1fr]">
+        <Label class="text-[13.5px] font-medium sm:pt-2.25 text-[#0a0a0a] gap-1.5">
           Analytics
           <Tooltip>
             <TooltipTrigger as-child>

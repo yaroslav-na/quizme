@@ -13,12 +13,12 @@ const emit = defineEmits<{
 
 <template>
   <article
-    class="bg-[#0a0a0a] text-white border border-[#0a0a0a] rounded-[6px] shadow-sm p-7 flex flex-col justify-between min-h-[200px] cursor-pointer hover:shadow-lg transition-shadow"
+    class="bg-[#0a0a0a] text-white border border-[#0a0a0a] rounded-[6px] shadow-sm p-5 md:p-7 flex flex-col justify-between min-h-40 md:min-h-50 cursor-pointer hover:shadow-lg transition-shadow"
     @click="emit('click')"
   >
     <div>
       <div class="text-[11px] tracking-[0.14em] uppercase text-[#a1a1aa] mb-3">Most recent</div>
-      <h2 class="text-[26px] font-medium tracking-tight leading-tight m-0 mb-2.5 max-w-[22ch]">
+      <h2 class="text-[20px] sm:text-[22px] md:text-[26px] font-medium tracking-tight leading-tight m-0 mb-2.5 max-w-[22ch]">
         {{ quiz.title }}
       </h2>
     </div>

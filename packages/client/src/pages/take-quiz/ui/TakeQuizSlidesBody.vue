@@ -34,21 +34,20 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
 
     <!-- Top bar: title + dots + quit -->
     <div
-      class="grid items-center gap-6 px-10 py-[18px] bg-white border-b border-[#e6e6e3]"
-      style="grid-template-columns: 1fr auto 1fr"
+      class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6 px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-b border-[#e6e6e3]"
     >
       <span class="text-[13px] font-medium text-[#3f3f46] tracking-tight truncate">
         {{ meta.title }}
       </span>
-      <div class="flex gap-1.5 items-center justify-self-center">
+      <div class="flex flex-wrap gap-1.5 items-center justify-self-center max-w-37.5 sm:max-w-full">
         <button
           v-for="(_, i) in questions"
           :key="i"
           class="h-1 rounded-full border-0 cursor-pointer transition-all"
           :class="{
-            'bg-[#0a0a0a] w-[30px]': dotState(i) === 'current',
-            'bg-[#3f3f46] w-[18px]': dotState(i) === 'answered',
-            'bg-[#e6e6e3] w-[18px]': dotState(i) === 'blank',
+            'bg-[#0a0a0a] w-7.5': dotState(i) === 'current',
+            'bg-[#3f3f46] w-4.5': dotState(i) === 'answered',
+            'bg-[#e6e6e3] w-4.5': dotState(i) === 'blank',
           }"
           @click="emit('update:slideIdx', i)"
         />
@@ -63,12 +62,12 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
     </div>
 
     <!-- Slide stage -->
-    <div class="flex-1 flex items-center justify-center px-10 py-12 overflow-auto">
-      <div v-if="currentQuestion" class="w-full max-w-[640px] flex flex-col gap-7">
+    <div class="flex-1 flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 overflow-auto">
+      <div v-if="currentQuestion" class="w-full max-w-160 flex flex-col gap-7">
         <div class="text-[11px] tracking-[0.14em] uppercase text-[#71717a] tabular-nums">
           Question {{ slideIdx + 1 }} of {{ totalSlides }}
         </div>
-        <h2 class="text-[30px] font-medium tracking-tight m-0 leading-snug">
+        <h2 class="text-[20px] sm:text-[24px] md:text-[30px] font-medium tracking-tight m-0 leading-snug">
           {{ currentQuestion.text }}
         </h2>
         <p
@@ -94,7 +93,7 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
     </div>
 
     <!-- Nav bar -->
-    <div class="flex justify-between items-center px-10 py-[18px] pb-[22px] bg-white border-t border-[#e6e6e3]">
+    <div class="flex justify-between items-center px-4 py-3.5 pb-4.5 sm:px-6 md:px-10 md:py-4.5 md:pb-5.5 bg-white border-t border-[#e6e6e3]">
       <Button
         variant="outline"
         class="text-[13.5px]"
