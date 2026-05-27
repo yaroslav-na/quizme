@@ -32,7 +32,7 @@ const {
   currentQuestion,
 } = useTakeQuiz()
 
-onMounted(() => load(Number(route.params.id)))
+onMounted(() => load(route.params.id as string))
 
 function handleToggle(questionId: string, optionId: string) {
   const q = questions.value.find((q) => q.id === questionId)
@@ -40,7 +40,7 @@ function handleToggle(questionId: string, optionId: string) {
 }
 
 function handleSubmit() {
-  submit(Number(route.params.id))
+  submit(route.params.id as string)
 }
 </script>
 

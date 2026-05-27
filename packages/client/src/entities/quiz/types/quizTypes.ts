@@ -1,7 +1,7 @@
 export type Visibility = 'private' | 'unlisted' | 'public'
 
 export interface Quiz {
-  id: number
+  id: string
   title: string
   questions: number
   attempts: number
@@ -27,7 +27,7 @@ export interface AttemptBar {
 }
 
 export interface QuizDetail {
-  id: number
+  id: string
   title: string
   description: string
   visibility: Visibility

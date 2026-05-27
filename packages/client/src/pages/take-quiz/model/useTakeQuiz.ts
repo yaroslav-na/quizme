@@ -13,7 +13,7 @@ export function useTakeQuiz() {
   const loading = ref(true)
   const error: Ref<string | null> = ref(null)
 
-  async function load(id: number): Promise<void> {
+  async function load(id: string): Promise<void> {
     loading.value = true
     error.value = null
     try {
@@ -72,7 +72,7 @@ export function useTakeQuiz() {
     }
   }
 
-  async function submit(id: number): Promise<void> {
+  async function submit(id: string): Promise<void> {
     try {
       await submitAttempt(id, picks.value)
     } catch {

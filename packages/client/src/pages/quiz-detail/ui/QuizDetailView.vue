@@ -40,7 +40,7 @@ const {
 } = useQuizDetailQuestions()
 
 onMounted(async () => {
-  const id = Number(route.params.id)
+  const id = route.params.id as string
   await loadDetail(id)
   if (quizDetail.value) {
     initQuestions(quizDetail.value.questionList ?? [])
@@ -49,7 +49,7 @@ onMounted(async () => {
 
 async function handleSaveMeta(patch: QuizMetaPatch) {
   try {
-    await saveMeta(Number(route.params.id), patch)
+    await saveMeta(route.params.id as string, patch)
   } catch (e: any) {
     alert(e.message)
   }
@@ -57,7 +57,7 @@ async function handleSaveMeta(patch: QuizMetaPatch) {
 
 async function handleSaveQuestions() {
   try {
-    await saveQuestions(Number(route.params.id))
+    await saveQuestions(route.params.id as string)
     if (quizDetail.value) {
       quizDetail.value.questions = questionList.value.length
     }

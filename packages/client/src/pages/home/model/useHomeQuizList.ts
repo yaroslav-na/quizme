@@ -18,7 +18,7 @@ export function useHomeQuizList() {
     }
   }
 
-  async function remove(id: number) {
+  async function remove(id: string) {
     await deleteQuiz(id)
     quizzes.value = quizzes.value.filter((q) => q.id !== id)
   }

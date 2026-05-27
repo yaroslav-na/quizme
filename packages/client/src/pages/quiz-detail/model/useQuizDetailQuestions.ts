@@ -13,7 +13,7 @@ export function useQuizDetailQuestions() {
     openQuestionId.value = list[0]?.id ?? null
   }
 
-  async function saveQuestions(id: number): Promise<void> {
+  async function saveQuestions(id: string): Promise<void> {
     saving.value = true
     try {
       await updateQuizQuestions(id, questionList.value)

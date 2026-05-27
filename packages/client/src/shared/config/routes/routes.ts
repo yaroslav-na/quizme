@@ -1,5 +1,5 @@
 export const ROUTES = {
   home: () => '/',
-  quiz: (id: number) => `/quiz/${id}`,
-  takeQuiz: (id: number) => `/quiz/${id}/take`,
+  quiz: (id: string) => `/quiz/${id}`,
+  takeQuiz: (id: string) => `/quiz/${id}/take`,
 } as const

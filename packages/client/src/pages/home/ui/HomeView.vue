@@ -24,7 +24,7 @@ async function handleCreateQuiz() {
   }
 }
 
-async function handleDelete(id: number) {
+async function handleDelete(id: string) {
   if (!confirm('Delete this quiz?')) return
   try {
     await remove(id)

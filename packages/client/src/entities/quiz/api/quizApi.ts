@@ -20,24 +20,24 @@ export async function createQuiz(): Promise<Quiz> {
   })
 }
 
-export async function deleteQuiz(id: number): Promise<void> {
+export async function deleteQuiz(id: string): Promise<void> {
   return apiFetch(QUIZ_ENDPOINTS.byId(id), { method: 'DELETE' })
 }
 
-export async function fetchQuizDetail(id: number): Promise<QuizDetail> {
+export async function fetchQuizDetail(id: string): Promise<QuizDetail> {
   return apiFetch<QuizDetail>(QUIZ_ENDPOINTS.byId(id))
 }
 
-export async function updateQuizMeta(id: number, patch: QuizMetaPatch): Promise<void> {
+export async function updateQuizMeta(id: string, patch: QuizMetaPatch): Promise<void> {
   return apiFetch(QUIZ_ENDPOINTS.byId(id), { method: 'PUT', body: patch })
 }
 
-export async function updateQuizQuestions(id: number, questions: Question[]): Promise<void> {
+export async function updateQuizQuestions(id: string, questions: Question[]): Promise<void> {
   return apiFetch(QUIZ_ENDPOINTS.questions(id), { method: 'PUT', body: { questions } })
 }
 
 export async function submitAttempt(
-  id: number,
+  id: string,
   picks: Record<string, string[]>,
 ): Promise<void> {
   return apiFetch(QUIZ_ENDPOINTS.attempts(id), { method: 'POST', body: { picks } })

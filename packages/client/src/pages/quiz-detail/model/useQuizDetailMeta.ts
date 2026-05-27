@@ -17,7 +17,7 @@ export function useQuizDetailMeta() {
   const visibility: Ref<Visibility> = ref('private')
   const showOthersAttempts = ref(false)
 
-  async function loadDetail(id: number): Promise<void> {
+  async function loadDetail(id: string): Promise<void> {
     loading.value = true
     error.value = null
     try {
@@ -34,7 +34,7 @@ export function useQuizDetailMeta() {
     }
   }
 
-  async function saveMeta(id: number, patch: QuizMetaPatch): Promise<void> {
+  async function saveMeta(id: string, patch: QuizMetaPatch): Promise<void> {
     await updateQuizMeta(id, patch)
   }
 
