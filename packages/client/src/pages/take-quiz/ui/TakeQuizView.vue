@@ -34,7 +34,7 @@ const {
 
 onMounted(() => load(route.params.id as string))
 
-function handleToggle(questionId: string, optionId: string) {
+function handleToggle(questionId: number, optionId: string) {
   const q = questions.value.find((q) => q.id === questionId)
   if (q) togglePick(q, optionId)
 }
@@ -59,14 +59,15 @@ function handleSubmit() {
 
     <!-- Loading -->
     <div v-if="loading" class="flex-1 flex items-center justify-center">
-      <div class="w-6 h-6 border-2 border-[#0a0a0a] border-t-transparent rounded-full animate-spin" />
+      <div
+        class="w-6 h-6 border-2 border-[#0a0a0a] border-t-transparent rounded-full animate-spin"
+      />
     </div>
     <div v-else-if="error" class="flex-1 flex items-center justify-center text-red-600">
       {{ error }}
     </div>
 
     <template v-else-if="meta">
-
       <!-- ── INTRO (both modes) ───────────────────────────────────────────── -->
       <TakeQuizIntro
         v-if="phase === 'intro'"
@@ -116,11 +117,12 @@ function handleSubmit() {
         @submit="handleSubmit"
         @reset="reset"
       />
-
     </template>
 
     <!-- Footer -->
-    <footer class="flex flex-wrap items-center justify-between gap-y-1 px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-t border-[#e6e6e3] text-[#71717a] text-[12.5px]">
+    <footer
+      class="flex flex-wrap items-center justify-between gap-y-1 px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-t border-[#e6e6e3] text-[#71717a] text-[12.5px]"
+    >
       <span>© 2026 quizme</span>
       <div class="flex gap-[22px]">
         <a href="#" class="hover:text-[#0a0a0a] transition-colors">Help</a>

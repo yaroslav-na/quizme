@@ -25,7 +25,7 @@ const emit = defineEmits<{
     <div class="flex items-center justify-between">
       <span class="inline-flex items-center gap-1.5 text-[#a1a1aa] text-[12.5px] tabular-nums">
         <IconFileText :size="12" class="text-[#71717a]" />
-        {{ quiz.questions }} questions
+        {{ quiz.questionCount }} questions
       </span>
       <div class="flex gap-1">
         <Button

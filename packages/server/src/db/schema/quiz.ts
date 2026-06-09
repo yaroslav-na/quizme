@@ -4,7 +4,7 @@ export const quizzes = pgTable('quizzes', {
   id: uuid('id').primaryKey().defaultRandom(),
   ownerId: text('owner_id').notNull(),
   title: text('title').notNull(),
-  description: text('description'),
+  description: text('description').notNull().default(''),
   visibility: text('visibility').notNull().default('private'),
   settings: jsonb('settings').$type<Record<string, unknown>>().default({}),
   createdAt: timestamp('created_at').notNull().defaultNow(),

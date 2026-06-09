@@ -47,7 +47,7 @@ const emit = defineEmits<{
                   ? 'bg-[#157a44] border-[#0e5a31] text-white'
                   : 'bg-[#fbeeed] border-[#c0392b] text-[#9b2c1f]'
               "
-              :title="q.text"
+              :title="q.title"
             >
               {{ i + 1 }}
             </div>

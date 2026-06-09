@@ -8,15 +8,15 @@ import type { Question } from '@/entities/quiz'
 defineProps<{
   questions: Question[]
   saving: boolean
-  openQuestionId: string | null
+  openQuestionId: number | null
 }>()
 
 const emit = defineEmits<{
   add: []
   save: []
-  toggle: [id: string]
+  toggle: [id: number]
   patch: [question: Question]
-  delete: [id: string]
+  delete: [id: number]
 }>()
 </script>
 

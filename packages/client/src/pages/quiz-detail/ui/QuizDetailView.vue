@@ -15,17 +15,8 @@ import type { QuizMetaPatch } from '@/entities/quiz'
 const route = useRoute()
 const router = useRouter()
 
-const {
-  quizDetail,
-  loading,
-  error,
-  title,
-  description,
-  visibility,
-  showOthersAttempts,
-  loadDetail,
-  saveMeta,
-} = useQuizDetailMeta()
+const { quizDetail, loading, error, title, description, visibility, loadDetail, saveMeta } =
+  useQuizDetailMeta()
 
 const {
   questionList,
@@ -58,12 +49,17 @@ async function handleSaveMeta(patch: QuizMetaPatch) {
 async function handleSaveQuestions() {
   try {
     await saveQuestions(route.params.id as string)
-    if (quizDetail.value) {
-      quizDetail.value.questions = questionList.value.length
-    }
   } catch (e: any) {
     alert(e.message)
   }
+}
+
+const formatDate = (date: string) => {
+  return new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
 }
 </script>
 
@@ -96,9 +92,12 @@ async function handleSaveQuestions() {
         <!-- Title row -->
         <div class="flex flex-wrap items-end justify-between gap-4 mb-1.5">
           <div>
-            <h1 class="text-[22px] sm:text-[26px] md:text-[30px] font-semibold tracking-tight m-0">{{ quizDetail.title }}</h1>
+            <h1 class="text-[22px] sm:text-[26px] md:text-[30px] font-semibold tracking-tight m-0">
+              {{ quizDetail.title }}
+            </h1>
             <p class="text-[#71717a] text-[13px] mt-1.5 m-0">
-              Created {{ quizDetail.createdAt }} · edited {{ quizDetail.lastEdited }}
+              Created {{ formatDate(quizDetail.createdAt) }} · edited
+              {{ formatDate(quizDetail.updatedAt) }}
             </p>
           </div>
           <Button
@@ -116,7 +115,6 @@ async function handleSaveQuestions() {
           :title="title"
           :description="description"
           :visibility="visibility"
-          :show-others-attempts="showOthersAttempts"
           @save="handleSaveMeta"
         />
 

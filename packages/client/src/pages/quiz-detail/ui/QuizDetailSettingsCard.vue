@@ -20,7 +20,6 @@ const props = defineProps<{
   title: string
   description: string
   visibility: Visibility
-  showOthersAttempts: boolean
 }>()
 
 const emit = defineEmits<{
@@ -31,7 +30,6 @@ const emit = defineEmits<{
 const formTitle = ref(props.title)
 const formDescription = ref(props.description)
 const formVisibility = ref<Visibility>(props.visibility)
-const formShowOthersAttempts = ref(props.showOthersAttempts)
 
 // Sync if parent reinitialises props (e.g. after load)
 watch(
@@ -45,10 +43,6 @@ watch(
 watch(
   () => props.visibility,
   (v) => { formVisibility.value = v },
-)
-watch(
-  () => props.showOthersAttempts,
-  (v) => { formShowOthersAttempts.value = v },
 )
 
 const visibilityOpts = [
@@ -68,7 +62,6 @@ function handleSave() {
     title: formTitle.value,
     description: formDescription.value,
     visibility: formVisibility.value,
-    showOthersAttempts: formShowOthersAttempts.value,
   })
 }
 </script>
@@ -163,46 +156,6 @@ function handleSave() {
         </div>
       </div>
 
-      <!-- Attempt analytics toggle -->
-      <div class="grid gap-2 sm:gap-4 sm:grid-cols-[160px_1fr]">
-        <Label class="text-[13.5px] font-medium sm:pt-2.25 text-[#0a0a0a] gap-1.5">
-          Analytics
-          <Tooltip>
-            <TooltipTrigger as-child>
-              <button
-                type="button"
-                class="w-4.5 h-4.5 rounded-full border border-[#e6e6e3] bg-transparent text-[#a1a1aa] grid place-items-center hover:text-[#0a0a0a] hover:border-[#3f3f46] cursor-default"
-                aria-label="Analytics info"
-              >
-                <IconInfoCircle :size="11" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="top">
-              Lets you see scores and answer breakdowns from everyone who takes this quiz.
-            </TooltipContent>
-          </Tooltip>
-        </Label>
-        <div
-          class="flex items-center justify-between gap-4 px-4 py-3 bg-[#f7f7f6] border border-[#e6e6e3] rounded-[6px] transition-opacity"
-          :class="formVisibility === 'private' ? 'opacity-50' : ''"
-        >
-          <div class="flex flex-col gap-[3px]">
-            <span class="text-[13.5px] font-medium text-[#0a0a0a]">See other people's attempts</span>
-            <span class="text-[12px] text-[#71717a]">
-              {{
-                formVisibility === 'private'
-                  ? 'Unavailable while the quiz is private.'
-                  : 'Collect anonymized scores and answer stats from takers.'
-              }}
-            </span>
-          </div>
-          <Switch
-            :checked="formShowOthersAttempts && formVisibility !== 'private'"
-            :disabled="formVisibility === 'private'"
-            @update:checked="formShowOthersAttempts = $event"
-          />
-        </div>
-      </div>
     </CardContent>
   </Card>
 </template>

@@ -24,30 +24,39 @@ const emit = defineEmits<{
 function toggleOption(optionId: string) {
   emit('patch', {
     ...props.question,
-    options: props.question.options.map((o) =>
-      o.id === optionId ? { ...o, correct: !o.correct } : o,
-    ),
+    payload: {
+      options: props.question.payload.options.map((o) =>
+        o.id === optionId ? { ...o, correct: !o.correct } : o,
+      ),
+    },
   })
 }
 
 function addOption() {
   const maxNum = Math.max(
     0,
-    ...props.question.options.map((o) => parseInt(o.id.replace(/\D/g, '') || '0')),
+    ...props.question.payload.options.map((o) => {
+      const num = Number(o.id)
+      return isNaN(num) ? 0 : num
+    }),
   )
   emit('patch', {
     ...props.question,
-    options: [
-      ...props.question.options,
-      { id: `o${maxNum + 1}`, text: 'New option', correct: false },
-    ],
+    payload: {
+      options: [
+        ...props.question.payload.options,
+        { id: String(maxNum + 1), text: 'New option', correct: false },
+      ],
+    },
   })
 }
 
 function deleteOption(optionId: string) {
   emit('patch', {
     ...props.question,
-    options: props.question.options.filter((o) => o.id !== optionId),
+    payload: {
+      options: props.question.payload.options.filter((o) => o.id !== optionId),
+    },
   })
 }
 </script>
@@ -71,15 +80,15 @@ function deleteOption(optionId: string) {
         (e) =>
           emit('patch', {
             ...question,
-            text: (e.target as HTMLElement).textContent?.trim() || question.text,
+            title: (e.target as HTMLElement).textContent?.trim() || question.title,
           })
       "
       @keydown.enter.prevent="($event.target as HTMLElement).blur()"
       @keydown.escape="
-        ;($event.target as HTMLElement).textContent = question.text
+        ;($event.target as HTMLElement).textContent = question.title
         ;($event.target as HTMLElement).blur()
       "
-      >{{ question.text }}</span
+      >{{ question.title }}</span
     >
     <!-- Correct badge -->
     <Badge
@@ -87,7 +96,7 @@ function deleteOption(optionId: string) {
       class="text-[11.5px] tabular-nums text-[#71717a] bg-[#f7f7f6] gap-1.5"
     >
       <IconCheck :size="11" />
-      {{ question.options.filter((o) => o.correct).length }} / {{ question.options.length }}
+      {{ question.payload.options.filter((o) => o.correct).length }} / {{ question.payload.options.length }}
     </Badge>
     <!-- Chevron -->
     <IconChevronDown
@@ -100,7 +109,7 @@ function deleteOption(optionId: string) {
   <!-- Expanded options -->
   <div v-if="isOpen" class="px-3.5 sm:px-5.5 pb-3.5 sm:pb-5.5 pt-1.5 flex flex-col gap-2">
     <div
-      v-for="opt in question.options"
+      v-for="opt in question.payload.options"
       :key="opt.id"
       class="grid grid-cols-[24px_1fr_auto] items-center gap-2 sm:gap-3.5 px-4 py-3 bg-white border rounded-[6px] transition-all group"
       :class="opt.correct ? 'border-[#0a0a0a] bg-black/[0.03] shadow-sm' : 'border-[#e6e6e3]'"
@@ -127,11 +136,13 @@ function deleteOption(optionId: string) {
           (e) =>
             emit('patch', {
               ...question,
-              options: question.options.map((o) =>
-                o.id === opt.id
-                  ? { ...o, text: (e.target as HTMLElement).textContent?.trim() || o.text }
-                  : o,
-              ),
+              payload: {
+                options: question.payload.options.map((o) =>
+                  o.id === opt.id
+                    ? { ...o, text: (e.target as HTMLElement).textContent?.trim() || o.text }
+                    : o,
+                ),
+              },
             })
         "
         @keydown.enter.prevent="($event.target as HTMLElement).blur()"

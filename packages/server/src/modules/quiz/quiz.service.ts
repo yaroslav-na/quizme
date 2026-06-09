@@ -4,6 +4,10 @@ import { attempts, questions, quizzes } from "../../db/schema/index.js";
 import { NotFoundError } from "../../lib/errors.js";
 import type { CreateQuizDTO, QuestionDTO, UpdateQuizDTO } from "./quiz.schema.js";
 
+function toQuestionDTO({ id, title, payload }: typeof questions.$inferSelect) {
+  return { id, title, payload }
+}
+
 export async function listQuizzes(ownerId: string) {
   return db
     .select({
@@ -12,8 +16,8 @@ export async function listQuizzes(ownerId: string) {
       visibility: quizzes.visibility,
       createdAt: quizzes.createdAt,
       updatedAt: quizzes.updatedAt,
-      questionCount: sql<number>`(select count(*) from questions where quiz_id = quizzes.${quizzes.id})::int`,
-      attemptCount: sql<number>`(select count(*) from attempts where quiz_id = quizzes.${quizzes.id})::int`,
+      questionCount: sql<number>`(select count(*) from questions where quiz_id = "quizzes"."id")::int`,
+      attemptCount: sql<number>`(select count(*) from attempts where quiz_id = "quizzes"."id")::int`,
     })
     .from(quizzes)
     .where(eq(quizzes.ownerId, ownerId))
@@ -66,7 +70,7 @@ export async function getQuizById(id: string, ownerId: string) {
 
   return {
     ...quiz,
-    questionList,
+    questionList: questionList.map(toQuestionDTO),
     attemptCount,
     averageScorePct: avgScore ?? 0,
     recentAttempts,
@@ -105,7 +109,8 @@ export async function saveQuestions(id: string, ownerId: string, questionList: Q
     await tx.update(quizzes).set({ updatedAt: new Date() }).where(eq(quizzes.id, id));
   });
 
-  return db.select().from(questions).where(eq(questions.quizId, id)).orderBy(questions.id);
+  const saved = await db.select().from(questions).where(eq(questions.quizId, id)).orderBy(questions.id)
+  return saved.map(toQuestionDTO)
 }
 
 export async function deleteQuiz(id: string, ownerId: string) {

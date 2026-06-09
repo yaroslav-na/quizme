@@ -26,7 +26,7 @@ const emit = defineEmits<{
       <div class="font-medium text-[14.5px] tracking-tight mb-1 text-[#0a0a0a] truncate">{{ quiz.title }}</div>
       <span class="inline-flex items-center gap-1.5 text-[#71717a] text-[12.5px] tabular-nums">
         <IconFileText :size="12" class="text-[#a1a1aa]" />
-        {{ quiz.questions }} questions
+        {{ quiz.questionCount }} questions
       </span>
     </div>
     <div class="flex gap-1 shrink-0">
@@ -51,7 +51,7 @@ const emit = defineEmits<{
     <div class="flex items-center justify-between mt-auto">
       <span class="inline-flex items-center gap-1.5 text-[#71717a] text-[12.5px] tabular-nums">
         <IconFileText :size="12" class="text-[#a1a1aa]" />
-        {{ quiz.questions }} questions
+        {{ quiz.questionCount }} questions
       </span>
       <div class="flex gap-1">
         <Button variant="ghost" size="icon-sm" class="size-7 text-[#71717a]" aria-label="Edit" @click.stop="emit('edit')">

@@ -15,7 +15,6 @@ export function useQuizDetailMeta() {
   const title = ref('')
   const description = ref('')
   const visibility: Ref<Visibility> = ref('private')
-  const showOthersAttempts = ref(false)
 
   async function loadDetail(id: string): Promise<void> {
     loading.value = true
@@ -26,7 +25,6 @@ export function useQuizDetailMeta() {
       title.value = data.title
       description.value = data.description
       visibility.value = data.visibility
-      showOthersAttempts.value = data.showOthersAttempts
     } catch (e: any) {
       error.value = e.message
     } finally {
@@ -45,7 +43,6 @@ export function useQuizDetailMeta() {
     title,
     description,
     visibility,
-    showOthersAttempts,
     loadDetail,
     saveMeta,
   }

@@ -3,10 +3,11 @@ export type Visibility = 'private' | 'unlisted' | 'public'
 export interface Quiz {
   id: string
   title: string
-  questions: number
-  attempts: number
+  questionCount: number
+  attemptCount: number
   visibility: Visibility
-  lastEdited: string
+  createdAt: string
+  updatedAt: string
 }
 
 export interface Option {
@@ -15,10 +16,14 @@ export interface Option {
   correct: boolean
 }
 
-export interface Question {
-  id: string
-  text: string
+export interface QuestionPayload {
   options: Option[]
+}
+
+export interface Question {
+  id: number
+  title: string
+  payload: QuestionPayload
 }
 
 export interface AttemptBar {
@@ -28,15 +33,21 @@ export interface AttemptBar {
 
 export interface QuizDetail {
   id: string
+  ownerId: string
   title: string
   description: string
   visibility: Visibility
-  showOthersAttempts: boolean
-  questions: number
-  attempts: number
+  settings: Record<string, unknown>
+  attemptCount: number
   averageScorePct: number
   recentAttempts: AttemptBar[]
   questionList: Question[]
   createdAt: string
-  lastEdited: string
+  updatedAt: string
+}
+
+export interface QuizMetaPatch {
+  title: string
+  description: string
+  visibility: Visibility
 }

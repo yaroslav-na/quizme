@@ -21,7 +21,7 @@ const chartBars = computed(() =>
       <div class="flex flex-col gap-1 p-4 md:p-5.5 border-b md:border-b-0 md:border-r border-[#ededeb]">
         <span class="text-[11px] tracking-widest uppercase text-[#a1a1aa] font-medium">Attempts</span>
         <span class="text-[28px] md:text-[36px] font-semibold tracking-tight leading-none tabular-nums text-[#0a0a0a]">
-          {{ quiz.attempts.toLocaleString() }}
+          {{ quiz.attemptCount.toLocaleString() }}
         </span>
         <span class="text-[12px] text-[#71717a]">+8 this week</span>
       </div>

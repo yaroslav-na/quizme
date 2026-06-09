@@ -8,6 +8,13 @@
       "when": 1779912807147,
       "tag": "0000_safe_frightful_four",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1781038432527,
+      "tag": "0001_loving_shaman",
+      "breakpoints": true
     }
   ]
 }

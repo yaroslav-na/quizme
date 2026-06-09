@@ -4,7 +4,7 @@ import type { OptionState } from '../types/takeQuizTypes'
 // ─── Scoring ──────────────────────────────────────────────────────────────────
 
 export function scoreQuestion(q: Question, qPicks: string[]): boolean {
-  const correctIds = new Set(q.options.filter((o) => o.correct).map((o) => o.id))
+  const correctIds = new Set(q.payload.options.filter((o) => o.correct).map((o) => o.id))
   const pickedIds = new Set(qPicks)
   if (correctIds.size !== pickedIds.size) return false
   for (const id of correctIds) if (!pickedIds.has(id)) return false

@@ -36,7 +36,7 @@ const emit = defineEmits<{ toggle: [optionId: string] }>()
             ? scoreQuestion(question, picks)
               ? 'Fully correct'
               : 'Not quite'
-            : question.options.filter((o) => o.correct).length > 1
+            : question.payload.options.filter((o) => o.correct).length > 1
               ? 'Select all that apply'
               : 'Pick one'
         }}
@@ -44,12 +44,12 @@ const emit = defineEmits<{ toggle: [optionId: string] }>()
     </header>
 
     <h3 class="text-[17px] font-medium tracking-tight m-0 mb-[18px] leading-snug">
-      {{ question.text }}
+      {{ question.title }}
     </h3>
 
     <div class="flex flex-col gap-2">
       <TakeQuizOptionRow
-        v-for="opt in question.options"
+        v-for="opt in question.payload.options"
         :key="opt.id"
         :option="opt"
         :picked="picks.includes(opt.id)"

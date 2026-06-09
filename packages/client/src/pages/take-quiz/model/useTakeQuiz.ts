@@ -58,7 +58,7 @@ export function useTakeQuiz() {
 
   function togglePick(q: Question, oid: string): void {
     const cur = picks.value[q.id] ?? []
-    const isMulti = q.options.filter((o) => o.correct).length > 1
+    const isMulti = q.payload.options.filter((o) => o.correct).length > 1
     if (isMulti) {
       picks.value = {
         ...picks.value,
@@ -99,7 +99,7 @@ export function useTakeQuiz() {
   const currentQuestion = computed(() => questions.value[slideIdx.value])
 
   function isMulti(q: Question): boolean {
-    return q.options.filter((o) => o.correct).length > 1
+    return q.payload.options.filter((o) => o.correct).length > 1
   }
 
   function dotState(i: number): 'current' | 'answered' | 'blank' {

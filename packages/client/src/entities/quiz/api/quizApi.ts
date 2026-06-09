@@ -1,19 +1,12 @@
 import { apiFetch } from '@/shared/lib/api'
 import { QUIZ_ENDPOINTS } from '../config/quizConfig'
-import type { Quiz, QuizDetail, Question, Visibility } from '../types/quizTypes'
-
-export interface QuizMetaPatch {
-  title: string
-  description: string
-  visibility: Visibility
-  showOthersAttempts: boolean
-}
+import type { Quiz, QuizDetail, Question, QuizMetaPatch } from '../types/quizTypes'
 
 export async function fetchQuizzes(): Promise<Quiz[]> {
   return apiFetch<Quiz[]>(QUIZ_ENDPOINTS.list)
 }
 
-export async function createQuiz(): Promise<Quiz> {
+export async function createQuiz(): Promise<Pick<Quiz, 'id'>> {
   return apiFetch<Quiz>(QUIZ_ENDPOINTS.list, {
     method: 'POST',
     body: { title: 'Untitled quiz' },

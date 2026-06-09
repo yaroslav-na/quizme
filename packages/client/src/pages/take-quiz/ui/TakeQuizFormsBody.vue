@@ -15,7 +15,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  toggle: [questionId: string, optionId: string]
+  toggle: [questionId: number, optionId: string]
   submit: []
   reset: []
 }>()
@@ -24,7 +24,6 @@ const emit = defineEmits<{
 <template>
   <div class="flex-1 flex flex-col">
     <main class="flex-1 px-4 py-6 sm:px-6 md:px-10 md:py-8 max-w-190 mx-auto w-full">
-
       <!-- Sticky progress bar -->
       <div
         v-if="phase === 'taking'"
@@ -55,16 +54,22 @@ const emit = defineEmits<{
       >
         <div>
           <div class="text-[11px] tracking-[0.14em] uppercase text-[#a1a1aa] mb-2">Results</div>
-          <h2 class="text-[20px] sm:text-[24px] md:text-[30px] font-medium tracking-tight m-0">{{ meta.title }}</h2>
+          <h2 class="text-[20px] sm:text-[24px] md:text-[30px] font-medium tracking-tight m-0">
+            {{ meta.title }}
+          </h2>
           <div class="text-[#a1a1aa] text-[13px] mt-1">
             {{ score.correct }} of {{ score.total }} fully correct
           </div>
         </div>
         <div class="text-right tabular-nums">
-          <div class="text-[36px] sm:text-[44px] md:text-[52px] font-medium tracking-tight leading-none text-white">
+          <div
+            class="text-[36px] sm:text-[44px] md:text-[52px] font-medium tracking-tight leading-none text-white"
+          >
             {{ score.pct }}%
           </div>
-          <div class="text-[12.5px] text-[#a1a1aa] mt-1.5">{{ score.correct }} / {{ score.total }}</div>
+          <div class="text-[12.5px] text-[#a1a1aa] mt-1.5">
+            {{ score.correct }} / {{ score.total }}
+          </div>
         </div>
       </div>
 
@@ -82,11 +87,7 @@ const emit = defineEmits<{
 
       <!-- Submit -->
       <div v-if="phase === 'taking'" class="flex justify-end mt-4">
-        <Button
-          class="text-[14px]"
-          :disabled="answeredCount === 0"
-          @click="emit('submit')"
-        >
+        <Button class="text-[14px]" :disabled="answeredCount === 0" @click="emit('submit')">
           Submit answers <IconArrowRight :size="14" />
         </Button>
       </div>
@@ -97,7 +98,6 @@ const emit = defineEmits<{
           <IconRefresh :size="13" /> Try again
         </Button>
       </div>
-
     </main>
   </div>
 </template>

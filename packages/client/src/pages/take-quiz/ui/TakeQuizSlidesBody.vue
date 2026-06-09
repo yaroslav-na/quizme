@@ -17,7 +17,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  toggle: [questionId: string, optionId: string]
+  toggle: [questionId: number, optionId: string]
   'update:slideIdx': [value: number]
   submit: []
   reset: []
@@ -31,7 +31,6 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
 
 <template>
   <div class="flex-1 flex flex-col overflow-hidden">
-
     <!-- Top bar: title + dots + quit -->
     <div
       class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6 px-4 py-3.5 sm:px-6 md:px-10 md:py-4.5 bg-white border-b border-[#e6e6e3]"
@@ -62,23 +61,27 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
     </div>
 
     <!-- Slide stage -->
-    <div class="flex-1 flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 overflow-auto">
+    <div
+      class="flex-1 flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12 overflow-auto"
+    >
       <div v-if="currentQuestion" class="w-full max-w-160 flex flex-col gap-7">
         <div class="text-[11px] tracking-[0.14em] uppercase text-[#71717a] tabular-nums">
           Question {{ slideIdx + 1 }} of {{ totalSlides }}
         </div>
-        <h2 class="text-[20px] sm:text-[24px] md:text-[30px] font-medium tracking-tight m-0 leading-snug">
-          {{ currentQuestion.text }}
+        <h2
+          class="text-[20px] sm:text-[24px] md:text-[30px] font-medium tracking-tight m-0 leading-snug"
+        >
+          {{ currentQuestion.title }}
         </h2>
         <p
-          v-if="currentQuestion.options.filter((o) => o.correct).length > 1"
+          v-if="currentQuestion.payload.options.filter((o) => o.correct).length > 1"
           class="text-[12.5px] text-[#71717a] -mt-3 m-0"
         >
           Select all that apply
         </p>
         <div class="flex flex-col gap-2.5">
           <TakeQuizOptionRow
-            v-for="opt in currentQuestion.options"
+            v-for="opt in currentQuestion.payload.options"
             :key="opt.id"
             :option="opt"
             :picked="(picks[currentQuestion.id] ?? []).includes(opt.id)"
@@ -93,7 +96,9 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
     </div>
 
     <!-- Nav bar -->
-    <div class="flex justify-between items-center px-4 py-3.5 pb-4.5 sm:px-6 md:px-10 md:py-4.5 md:pb-5.5 bg-white border-t border-[#e6e6e3]">
+    <div
+      class="flex justify-between items-center px-4 py-3.5 pb-4.5 sm:px-6 md:px-10 md:py-4.5 md:pb-5.5 bg-white border-t border-[#e6e6e3]"
+    >
       <Button
         variant="outline"
         class="text-[13.5px]"
@@ -113,15 +118,9 @@ function dotState(i: number): 'current' | 'answered' | 'blank' {
       >
         Next <IconArrowRight :size="14" />
       </Button>
-      <Button
-        v-else
-        class="text-[13.5px]"
-        :disabled="answeredCount === 0"
-        @click="emit('submit')"
-      >
+      <Button v-else class="text-[13.5px]" :disabled="answeredCount === 0" @click="emit('submit')">
         Submit <IconArrowRight :size="14" />
       </Button>
     </div>
-
   </div>
 </template>
